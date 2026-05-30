@@ -1,0 +1,32 @@
+{
+  "name": "@fastchat/widget",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Headless client and embeddable browser widget for FastChat.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./embed": {
+      "types": "./dist/embed.d.ts",
+      "import": "./dist/embed.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "dependencies": {
+    "@fastchat/core": "github:korzhy/fastchat-client#core-v0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}
