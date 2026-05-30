@@ -1,0 +1,33 @@
+{
+  "name": "@fastchat/admin-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Typed admin client, React Query hooks, and operator console for FastChat.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./console": {
+      "types": "./dist/console.d.ts",
+      "import": "./dist/console.js"
+    }
+  },
+  "dependencies": {
+    "@fastchat/core": "github:korzhy/fastchat-client#core-v0.1.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}
