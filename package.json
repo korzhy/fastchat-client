@@ -4,15 +4,24 @@
   "description": "Typed browser client for FeyChat v2",
   "type": "module",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/korzhy/fastchat-client.git" },
-  "files": ["dist"],
-  "exports": {
-    ".": { "types": "./dist/browser/guest.d.ts", "import": "./dist/browser/guest.js" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/korzhy/fastchat-client.git"
   },
-  "engines": { "node": ">=20" },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/browser/guest.d.ts",
+      "import": "./dist/browser/guest.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "prepare": "npm run build"
+    "build": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "typescript": "6.0.3"
