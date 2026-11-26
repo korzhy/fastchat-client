@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Open FeyChat from a website button</title>
+<button type="button" id="support" disabled>Ask about my order</button>
+<span id="unread" role="status" aria-live="polite"></span>
+
+<script>
+  const widgetKey = "00000000-0000-0000-0000-000000000000";
+  const support = document.querySelector("#support");
+  const unread = document.querySelector("#unread");
+
+  function connect(widget) {
+    const displayCount = count => { unread.textContent = count ? `${count} unread` : ""; };
+    displayCount(widget.getUnreadCount());
+    widget.subscribe("unread:change", ({ count }) => displayCount(count));
+    support.disabled = false;
+    support.addEventListener("click", () => widget.open({ draft: "Hello, I have a question about my order." }));
+  }
+
+  const widget = window.FeyChat?.getWidget(widgetKey);
+  if (widget) {
+    connect(widget);
+  } else {
+    document.addEventListener("feychat:ready", function onReady(event) {
+      if (event.detail.key !== widgetKey) return;
+      document.removeEventListener("feychat:ready", onReady);
+      connect(event.detail.widget);
+    });
+  }
+</script>
+
+<!-- Use the same real widget key here and in the script above. -->
+<script src="https://feychat.online/v2/widget.js"
+        data-widget-key="00000000-0000-0000-0000-000000000000"
+        defer></script>
+</html>

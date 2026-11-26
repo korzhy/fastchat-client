@@ -1,63 +1,47 @@
-# FastChat Client SDK
+# FeyChat Client SDK
 
-[Русский](README.ru.md) · [FAQ](FAQ.md) · [FeyChat in English](https://feychat.online/) · [FeyChat на русском](https://feychat.ru/)
+[Русский](README.ru.md) · [FAQ](FAQ.md) · [FeyChat in English](https://feychat.online/) · [FeyChat in Russian](https://feychat.ru/)
 
-FeyChat is a hosted chat for website visitors. The public SDK in this repository contains JavaScript and TypeScript packages for **FastChat v1** integrations. It is useful when your site already uses the v1 API and you need to maintain its visitor chat or build your own interface around that API.
+FeyChat adds a support chat to a website. Visitors write on the site and operators reply from the FeyChat dashboard or a connected Telegram chat.
 
-## Choose how to connect
+## Choose an integration
 
-| What you need | Where to start |
+| What you want | What to use |
 | --- | --- |
-| Add a chat to a new website, including WordPress or a site builder that accepts custom JavaScript | Copy the installation script from the [FeyChat dashboard](https://feychat.online/app). |
-| Use your own markup and CSS on a new site | Select the HTML/CSS template in the dashboard. Start with the [template example](examples/v2-template.html). |
-| Maintain a site that already uses FastChat v1 | Keep your registered `siteKey` and `channelKey` and use the [v1 packages](#fastchat-v1-packages) below. |
+| Install a ready-to-use chat | Copy the script from the [FeyChat dashboard](https://feychat.online/app). |
+| Design the same chat with your own HTML and CSS | Choose **Your own HTML and CSS** in the dashboard and keep the required data attributes. [Template example](examples/v2-template.html) |
+| Open the installed widget from site code, set a draft, or show an unread count | Use the [widget JavaScript API](WIDGET.md). |
+| Render the entire conversation in your React, Vue, or plain JavaScript application | Use the TypeScript client described below. |
 
-## Connect a new site to FeyChat
-
-1. [Create an account](https://feychat.online/sign-up) or [sign in](https://feychat.online/app).
-2. Add the address visitors use, including the scheme and any subdomain. In **Websites**, open the installation instructions and copy the script for that site.
-3. Paste the script into your website template or a custom code area that runs JavaScript, typically before `</body>`. Open the published page, send a test message and reply from the dashboard. Connect Telegram for that site if you want to receive and reply to messages there.
-
-A v2 installation uses a `data-widget-key` and the `/v2/widget.js` file. The dashboard generates the actual key. The all-zero value below is a placeholder.
-
-```html
-<script src="https://feychat.online/v2/widget.js"
-        data-widget-key="00000000-0000-0000-0000-000000000000"
-        defer></script>
-```
-
-The standard widget isolates its styles. In template mode your site supplies the HTML and CSS. The script attaches to the elements marked `data-fc-*`. Match `data-root` to the ID of your chat container. [Template example](examples/v2-template.html)
-
-## FastChat v1 packages
-
-Each distribution tag points to a built package with its own `package.json`. Use the tag that matches the package you want in an existing v1 integration.
-
-| Package | Git tag | Use |
-| --- | --- | --- |
-| `@fastchat/widget` | [`widget-v0.1.0`](https://github.com/korzhy/fastchat-client/tree/widget-v0.1.0) | `FastChatClient` for your own UI, a browser widget, and a React hook at `@fastchat/widget/react`. |
-| `@fastchat/admin-kit` | [`admin-kit-v0.1.0`](https://github.com/korzhy/fastchat-client/tree/admin-kit-v0.1.0) | A v1 admin client, React Query hooks, and an operator console. |
-| `@fastchat/core` | [`core-v0.1.0`](https://github.com/korzhy/fastchat-client/tree/core-v0.1.0) | Shared types and helpers. The other packages already depend on it. |
+## Install the TypeScript client
 
 ```sh
-npm install github:korzhy/fastchat-client#widget-v0.1.0
-# Only for a custom v1 operator interface
-npm install github:korzhy/fastchat-client#admin-kit-v0.1.0
+npm install github:korzhy/fastchat-client#sdk-v2.0.0
 ```
 
-Use a GitHub-capable CI environment and commit your package manager lockfile. The widget declares React 18 or 19 as a peer. The admin kit also requires TanStack React Query 5.
+The package is ESM and includes TypeScript declarations. Use Node.js 20 or later to build your project. The browser needs access to the FeyChat origin. In the dashboard, add the origin where visitors actually open your app and copy that website’s widget key.
 
-For a v1 script embed, use the `/widget.js` URL and registered site and channel keys supplied by your v1 service operator. In a custom app, use the same configuration with `FastChatClient` or `useFastChatConversation`. The API base URL is the v1 service origin. The public tags use `/v1` routes and take `siteKey` and `channelKey`. The v2 widget key belongs in the hosted script above. [v1 script example](examples/v1-embed.html) · [v1 React example](examples/v1-react.tsx) · [Integration FAQ](FAQ.md)
+```ts
+import { FeyChatClient } from "@feychat/client";
 
-Keep privileged admin credentials on a server. A browser-based v1 operator console should call an authenticated proxy that verifies the operator and limits the allowed sites and channels before forwarding requests.
+const client = new FeyChatClient({
+  origin: "https://feychat.online",
+  widgetKey: "00000000-0000-0000-0000-000000000000",
+});
 
-## Work on the SDK
+const snapshot = await client.getSnapshot();
+const lastMessage = snapshot?.messages.at(-1);
+```
 
-Clone `main` to edit and build the client source. The workspace requires Node.js 20 or later and npm.
+Replace the all-zero value with the widget key from the dashboard. Calls run in the visitor’s browser. Instantiate one client per widget key. The SDK stores the guest session in the browser, reads messages, sends messages, and can subscribe to conversation changes. Your application owns layout, interaction, focus, validation messages, and how it renders message text.
+
+[React example](examples/v2-react.tsx) · [Client API](SDK.md) · [Troubleshooting](FAQ.md)
+
+## Build from source
 
 ```sh
 npm ci
 npm run build
-npm run typecheck
 ```
 
-[MIT license](LICENSE) · [Support](mailto:support@feychat.ru)
+The source package uses the same guest client as the hosted v2 widget. This repository provides the browser client under MIT. [License](LICENSE) · [FeyChat support](mailto:support@feychat.ru)

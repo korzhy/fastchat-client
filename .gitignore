@@ -1,6 +1,3 @@
 node_modules/
 dist/
-dist-packages/
 *.tsbuildinfo
-*.local
-.DS_Store

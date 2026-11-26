@@ -1,26 +1,20 @@
 {
-  "name": "fastchat-client",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@feychat/client",
+  "version": "2.0.0",
+  "description": "Typed browser client for FeyChat v2",
   "type": "module",
-  "description": "Client SDK for FastChat: headless client, embeddable widget, and admin kit.",
   "license": "MIT",
-  "workspaces": [
-    "packages/*"
-  ],
-  "engines": {
-    "node": ">=20"
+  "repository": { "type": "git", "url": "https://github.com/korzhy/fastchat-client.git" },
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/browser/guest.d.ts", "import": "./dist/browser/guest.js" }
   },
+  "engines": { "node": ">=20" },
   "scripts": {
-    "build": "npm run build -ws --if-present",
-    "typecheck": "tsc -b",
-    "release:git": "node scripts/release-git-tags.mjs"
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build"
   },
   "devDependencies": {
-    "@tanstack/react-query": "^5.100.11",
-    "@types/node": "^22.19.19",
-    "@types/react": "^19.2.14",
-    "react": "^19.2.6",
-    "typescript": "^6.0.3"
+    "typescript": "6.0.3"
   }
 }
