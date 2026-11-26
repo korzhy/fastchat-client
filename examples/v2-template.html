@@ -1,0 +1,50 @@
+<!-- Paste this into your website template and replace the placeholder with the key from the FeyChat dashboard. -->
+<aside id="support-chat" data-fc-widget>
+  <button type="button" data-fc-open>Chat with us</button>
+
+  <section data-fc-panel aria-label="Support chat" tabindex="-1" hidden>
+    <header>
+      <strong data-fc-title>Support chat</strong>
+      <button type="button" data-fc-close>Close chat</button>
+    </header>
+
+    <ul data-fc-messages role="log" aria-live="polite"></ul>
+    <template data-fc-message-template>
+      <li data-fc-message><span data-fc-message-text></span></li>
+    </template>
+
+    <p data-fc-status role="status"></p>
+    <p data-fc-error role="alert"></p>
+    <form data-fc-form>
+      <label>
+        Message
+        <textarea data-fc-input rows="2" required></textarea>
+      </label>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</aside>
+
+<style>
+  #support-chat [hidden] { display: none; }
+  #support-chat [data-fc-panel] {
+    box-sizing: border-box;
+    max-width: 24rem;
+    padding: 1rem;
+    border: 1px solid #cdd5df;
+    border-radius: .75rem;
+  }
+  #support-chat [data-fc-messages] {
+    max-height: 16rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  #support-chat textarea { display: block; box-sizing: border-box; width: 100%; }
+</style>
+
+<script src="https://feychat.online/v2/widget.js"
+        data-widget-key="00000000-0000-0000-0000-000000000000"
+        data-mode="template"
+        data-root="support-chat"
+        defer></script>
