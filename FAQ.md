@@ -16,7 +16,11 @@ Choose the dashboard’s HTML/CSS mode and keep its required data attributes. Us
 
 ## Why doesn’t the chat load?
 
-Check the published HTML and the browser Network tab. Confirm the script loaded, the widget key is from the dashboard, and the exact origin of the page is configured. In template mode, match data-root to the container ID. If CSP blocks requests, allow the FeyChat origin for scripts, the default stylesheet, and HTTPS/WSS connections in the relevant directives.
+1. Publish your changes and open the website in a regular browser tab. A site builder’s editor may use a different address or skip custom scripts.
+2. Compare the actual browser address with **Websites → Appearance and addresses** in the dashboard. Add the address used by visitors, including `www` or the subdomain when present. Open the page again and check the widget status.
+3. Make sure your platform keeps the `<script>` tag when it publishes the page. In template mode, match `data-root` to the container ID and keep the required `data-fc-*` attributes.
+
+Developers can check the browser Network tab for the failed request. With a strict CSP, allow the FeyChat origin for scripts, the default widget stylesheet, and HTTPS/WSS connections.
 
 ## What do 403, 404 and 429 mean?
 
@@ -33,6 +37,22 @@ The browser stores a guest session for the website origin. Clearing storage, swi
 ## Where do operators reply?
 
 Open **Conversations** in the dashboard. To use Telegram, pair the intended chat under the website’s Telegram settings. Reply to the notification in Telegram and check the answer in the visitor’s chat. If notifications stop, inspect the site’s connection and delivery status.
+
+## Who sees conversations?
+
+The workspace owner and invited operators can see them in the dashboard. If Telegram is enabled, text from new messages goes to the selected private chat or group. Check who is in a group before connecting it. [Privacy policy](https://feychat.online/privacy)
+
+## Can visitors write when nobody has the dashboard open?
+
+Yes. Messages appear in **Conversations** and you can reply later. If you connected Telegram, FeyChat sends a notification for new messages there.
+
+## Can I remove the widget and keep my conversations?
+
+Removing the widget code stops it from appearing on your site. Conversations stay in the dashboard. Contact support to request a copy or deletion of data. [Contact support](mailto:support@feychat.ru)
+
+## What if my sign-in code did not arrive?
+
+Check the email address and spam folder. Request another code and use the most recent one. You can also sign in with Google. If you have a team invitation, sign in with the address specified in it.
 
 ## What if a message fails to send?
 
