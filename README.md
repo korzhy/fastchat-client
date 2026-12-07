@@ -15,10 +15,10 @@ FeyChat adds a support chat to your website. Visitors can ask a question right o
 You need access to a site template or a custom-code block that runs JavaScript on the published page. The dashboard and message storage are hosted by FeyChat.
 
 1. **Add your website.** Sign in with an email code or Google. Enter the address visitors see after the page opens, including `www` or a subdomain when present.
-2. **Copy the installation code.** In **Websites → Install the chat**, select **Ready-to-use widget**. Paste the script before the closing `</body>` tag or in your platform’s custom-code area and publish the change.
-3. **Confirm it works.** Open the published page and check for **Widget detected** in the dashboard. Send yourself a message from the website. Open **Conversations** and reply. The answer appears in the visitor’s chat.
+2. **Copy the installation code.** In **Websites → Install and website settings**, select **Ready-to-use widget**. Paste the script before the closing `</body>` tag or in your platform’s custom-code area and publish the change.
+3. **Confirm it works.** Open the published page and check for **Widget detected** in the dashboard. Send yourself a message from the website. Open **Conversations** and reply (press `Enter` to send, `Shift+Enter` for a new line). The answer appears in the visitor’s chat.
 
-![The Websites tab shows the widget status, the installation code, and appearance settings](images/install-en.png)
+![The Websites tab shows the widget status, installation code, and website address settings](images/install-en.png)
 
 ![A sample visitor conversation in the FeyChat dashboard](images/inbox-en.png)
 
@@ -28,9 +28,9 @@ If the chat is missing, compare the browser address with the site settings. Chec
 
 1. Open the website’s **Telegram** settings. Select **Shared FeyChat bot** and click **Create connection link**. If you already have a dedicated bot, select **Your own bot** and enter its BotFather token in the dashboard.
 2. Open the link for a **private chat** or a **group**, then start the bot or add it to the group. Return to the dashboard and click **Confirm** next to the chat you selected.
-3. When a visitor writes to you, use Telegram’s **Reply** action on that bot notification. FeyChat sends your answer back to the original website conversation.
+3. Choose **Mode for new conversations**: reply directly to notifications, or enable **One topic per conversation** in a private group with topics enabled (or bot private chats with topics). FeyChat sends your answers back to the matching website conversation.
 
-![The test website’s Telegram connection and a delivered notification in the FeyChat dashboard](images/telegram-delivery-en.png)
+![The test website’s Telegram connection, topic mode setting, and a delivered notification in the FeyChat dashboard](images/telegram-delivery-en.png)
 
 The screenshots use a sample website and fictional conversations.
 
@@ -38,10 +38,12 @@ The screenshots use a sample website and fictional conversations.
 
 | What you want | What to use |
 | --- | --- |
-| Install a chat and pick a title, button color, and corner | **Ready-to-use widget** in the dashboard. You can also style the widget with CSS variables. |
-| Use your own markup, styles, and chat button | **Your own HTML and CSS** in the dashboard. Keep the supplied `data-fc-*` attributes. [Template example](examples/v2-template.html) |
+| Configure theme (light, dark, or match device), color, contrast, header title visibility, rounded corners, launcher style, offsets, and welcome message across all websites | The dashboard’s **Widget** tab with live preview and per-site preview switcher. Individual sites can override specific settings in **Websites → Appearance for this website**. |
+| Use your own markup, styles, and chat button | **Your own HTML and CSS** in **Websites**. Keep the supplied `data-fc-*` attributes. [Template example](examples/v2-template.html) |
 | Open the widget from a page button, prefill a draft, or display unread messages | [Widget JavaScript API](WIDGET.md). The visitor decides whether to send the draft. |
 | Build your own conversation UI in React, Vue, or plain JavaScript | [Browser SDK](#for-developers). It handles the guest session and messages while your app renders the interface. |
+
+![The Widget tab shows workspace-wide appearance controls and a live preview](images/customize-en.png)
 
 ## Questions and answers
 

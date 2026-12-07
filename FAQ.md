@@ -17,7 +17,7 @@ Choose the dashboard’s HTML/CSS mode and keep its required data attributes. Us
 ## Why doesn’t the chat load?
 
 1. Publish your changes and open the website in a regular browser tab. A site builder’s editor may use a different address or skip custom scripts.
-2. Compare the actual browser address with **Websites → Appearance and addresses** in the dashboard. Add the address used by visitors, including `www` or the subdomain when present. Open the page again and check the widget status.
+2. Compare the actual browser address with **Websites → Install and website settings → Title and addresses** in the dashboard. Add the address used by visitors, including `www` or the subdomain when present. Open the page again and check the widget status. (Workspace-wide widget styles live in the **Widget** tab, with per-site overrides in **Websites → Appearance for this website**.)
 3. Make sure your platform keeps the `<script>` tag when it publishes the page. In template mode, match `data-root` to the container ID and keep the required `data-fc-*` attributes.
 
 Developers can check the browser Network tab for the failed request. With a strict CSP, allow the FeyChat origin for scripts, the default widget stylesheet, and HTTPS/WSS connections.

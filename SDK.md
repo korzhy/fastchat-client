@@ -6,7 +6,7 @@ Create a `FeyChatClient({ widgetKey, origin })` in the browser. For a first mess
 
 | Method | Purpose |
 | --- | --- |
-| `getConfig()`, `ready()` | Load the widget title, color and side. Call `ready()` after your interface mounts to record a successful installation in the dashboard. |
+| `getConfig()`, `ready()` | Load the widget title, color and side (plus full widget appearance settings at runtime). Call `ready()` after your interface mounts to record a successful installation in the dashboard. |
 | `getSnapshot(threadId?, before?)` | Get conversation, latest message page, and an older-page cursor. Without a thread ID, it selects the current conversation. Returns null for a guest who has never sent a message or opened a thread. |
 | `getHistory(before?)` | List a page of conversations for the same guest. Pass the last conversation ID as the next cursor. |
 | `getOpenThread()`, `openThread()` | Find the current open conversation, or create one if needed. |
